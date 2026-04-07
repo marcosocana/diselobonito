@@ -1,50 +1,76 @@
 # diselobonito
 
-Plataforma web para crear experiencias QR emocionales y románticas.
+Proyecto web completo para **diselobonito.site**, una plataforma de experiencias QR emocionales y románticas.
 
-## Características
+La aplicación incluye:
 
-- Landing one page pública con secciones de producto, ocasiones, plantillas, opiniones y FAQ.
-- Panel privado para gestionar experiencias QR.
-- Editor visual preparado para añadir fotos, música, mensajes y bloques emocionales.
-- Páginas públicas de experiencia bajo `/e/[slug]`.
-- Integración con Supabase Auth, Storage y base de datos.
-- Responsive mobile-first y estilo premium.
+- Landing pública one page con enfoque premium y responsive
+- Dashboard privado con catálogo de experiencias
+- Editor visual con preview móvil en vivo
+- Página pública por experiencia en `/e/[slug]`
+- Generación de QR en PNG y SVG
+- Base de datos y RLS listos para Supabase
 
-## Stack técnico
+## Stack
 
 - Next.js 15 App Router
 - TypeScript
 - Tailwind CSS
-- Supabase
-- React Hook Form
-- Zod
+- UI inspirada en shadcn
+- Supabase + Supabase Auth
+- React Hook Form + Zod
 - Framer Motion
-- `clsx`
+- `qrcode`
 
-## Configuración
+## Primer arranque
 
 1. Copia `.env.example` a `.env.local`
-2. Rellena `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+2. Ajusta como mínimo:
+
+```bash
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+```
+
 3. Instala dependencias:
 
 ```bash
 npm install
 ```
 
-4. Ejecuta el proyecto:
+4. Ejecuta el entorno local:
 
 ```bash
 npm run dev
 ```
 
+## Rutas principales
+
+- `/` landing pública
+- `/login` acceso
+- `/register` registro
+- `/dashboard` panel privado
+- `/dashboard/experiences/new` editor de nueva experiencia
+- `/dashboard/experiences/[id]` edición de una experiencia demo
+- `/e/[slug]` experiencia pública
+
+## Estado funcional actual
+
+La app está preparada para funcionar de dos maneras:
+
+- `modo demo`: si no hay variables de Supabase, el dashboard, el editor y las páginas públicas cargan contenido demo coherente para poder diseñar, probar UX y enseñar producto.
+- `modo conectado`: si configuras Supabase, las pantallas de login y registro usan Auth real y la base SQL queda lista para conectar persistencia completa de experiencias, bloques, galería y visitas.
+
 ## Supabase
 
-Ejecuta `sql/schema.sql` en tu proyecto Supabase para crear las tablas y las políticas de acceso.
+Ejecuta estos archivos en orden:
 
-Crea plantillas iniciales con `sql/seed.sql`.
+1. [sql/schema.sql](./sql/schema.sql)
+2. [sql/seed.sql](./sql/seed.sql)
 
-### Modelo de datos
+### Tablas incluidas
 
 - `profiles`
 - `experiences`
@@ -53,16 +79,26 @@ Crea plantillas iniciales con `sql/seed.sql`.
 - `themes`
 - `visits`
 
-## Rutas principales
+### Qué resuelve el esquema
 
-- `/` - Landing pública
-- `/login` - Inicio de sesión
-- `/register` - Registro
-- `/dashboard` - Panel privado
-- `/e/[slug]` - Página pública de experiencia
+- Sincronización automática de `profiles` desde `auth.users`
+- `updated_at` automático en experiencias
+- RLS por propietario en perfiles, experiencias, bloques y galería
+- Lectura pública de experiencias publicadas
+- Inserción pública de visitas
 
-## Notas
+## Estructura
 
-- El dashboard y la autenticación usan el cliente de Supabase desde el frontend.
-- Puedes ampliar el editor y la gestión de bloques con nuevos componentes de UI.
-- El diseño busca una estética cálida, íntima y premium sin ser cursi.
+- `app/` rutas App Router
+- `components/` UI, marketing, dashboard y preview
+- `data/site-content.ts` contenido demo y plantillas iniciales
+- `lib/` tipos, schema del editor, helpers y Supabase
+- `sql/` esquema y seed
+
+## Siguientes pasos recomendados
+
+- Persistir el editor en Supabase en lugar de `localStorage`
+- Conectar Storage para subida real de imágenes y audio
+- Añadir subida directa de archivos y selector de tema
+- Registrar visitas en la carga pública de `/e/[slug]`
+- Completar textos legales definitivos

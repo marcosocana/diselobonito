@@ -1,14 +1,14 @@
-import type { ReactNode } from 'react';
+import type { HTMLAttributes } from 'react';
+import { cn } from '@/lib/utils';
 
-interface CardProps {
-  children: ReactNode;
-  className?: string;
-}
-
-export function Card({ children, className = '' }: CardProps) {
+export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={`rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-soft backdrop-blur-xl ${className}`}>
-      {children}
-    </div>
+    <div
+      className={cn(
+        'glass-panel rounded-[28px] border border-white/70 bg-white/85 shadow-panel',
+        className,
+      )}
+      {...props}
+    />
   );
 }

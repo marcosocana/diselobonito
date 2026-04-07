@@ -1,21 +1,31 @@
-import type { InputHTMLAttributes } from 'react';
-import clsx from 'clsx';
+import * as React from 'react';
+import { cn } from '@/lib/utils';
 
-interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
+  hint?: string;
+  error?: string;
 }
 
-export function Input({ label, className, ...props }: InputProps) {
-  return (
-    <label className="flex flex-col gap-2 text-sm text-[#3c2c28]">
-      {label}
-      <input
-        className={clsx(
-          'rounded-2xl border border-rose-200 bg-white/90 px-4 py-3 text-sm text-[#3e2f2a] shadow-sm outline-none transition focus:border-rose-300 focus:ring-2 focus:ring-rose-100',
-          className,
-        )}
-        {...props}
-      />
-    </label>
-  );
-}
+export const Input = React.forwardRef<HTMLInputElement, InputProps>(
+  ({ className, label, hint, error, ...props }, ref) => {
+    return (
+      <label className="flex flex-col gap-2 text-sm text-ink">
+        {label ? <span className="font-medium">{label}</span> : null}
+        <input
+          ref={ref}
+          className={cn(
+            'h-12 rounded-2xl border border-blush-200 bg-white px-4 text-sm text-ink outline-none transition focus:border-blush-400 focus:ring-2 focus:ring-blush-100',
+            error && 'border-blush-500 focus:ring-blush-200',
+            className,
+          )}
+          {...props}
+        />
+        {error ? <span className="text-xs text-blush-700">{error}</span> : null}
+        {!error && hint ? <span className="text-xs text-[#7a6764]">{hint}</span> : null}
+      </label>
+    );
+  },
+);
+
+Input.displayName = 'Input';

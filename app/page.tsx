@@ -1,224 +1,162 @@
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
+import { ArrowRight, CheckCircle2, Music4, Palette, Sparkles } from 'lucide-react';
+import {
+  faqItems,
+  featureList,
+  heroHighlights,
+  howItWorks,
+  occasionCards,
+  pricingPlans,
+  siteConfig,
+  testimonials,
+  themeTemplates,
+} from '@/data/site-content';
+import { buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-
-const occasions = [
-  { name: 'Aniversario', slug: 'aniversario', description: 'Celebra un año juntos con un recorrido íntimo.' },
-  { name: 'Cumpleaños', slug: 'cumpleaños', description: 'Una experiencia hecha a medida para su día especial.' },
-  { name: 'Cumplemes', slug: 'cumplemes', description: 'Un regalo sencillo y emocional para cada mes.' },
-  { name: 'San Valentín', slug: 'san-valentin', description: 'Una experiencia elegante para el día del amor.' },
-  { name: 'Porque sí', slug: 'porque-si', description: 'Porque cualquier momento merece una sorpresa bonita.' },
-  { name: 'Pedida', slug: 'pedida', description: 'Un momento mágico para decir “¿quieres ser mi persona?”.' },
-  { name: 'Escapada', slug: 'escapada', description: 'Un viaje íntimo contado en una experiencia visual.' },
-];
-
-const features = [
-  { title: 'Fotos y galería', description: 'Carga recuerdos y crea una galería emocional con estilo editorial.' },
-  { title: 'Música personalizada', description: 'Activa una banda sonora que acompañe cada momento.' },
-  { title: 'Textos y dedicatorias', description: 'Escribe mensajes sinceros con tipografía elegante.' },
-  { title: 'QR listo para sorprender', description: 'Descarga y comparte el QR para activar la experiencia al instante.' },
-];
-
-const testimonials = [
-  { name: 'Lucía y Marcos', quote: 'La experiencia QR fue el regalo más bonito que hemos recibido. Fue íntima, elegante y muy fácil de usar.' },
-  { name: 'Verónica', quote: 'Crear la sorpresa fue rápido y el resultado se sintió muy premium. El formato me encantó.' },
-  { name: 'David', quote: 'La combinación de música, fotos y texto funcionó perfecto. Un diseño cálido y muy cuidado.' },
-];
-
-const faqs = [
-  { question: '¿Qué recibe la otra persona?', answer: 'Un QR que abre una landing privada con fotos, música, mensajes y bloques emocionales diseñados para la ocasión.' },
-  { question: '¿Cómo funciona el QR?', answer: 'Escanea el código y accede a la landing personalizada desde cualquier móvil sin necesidad de app.' },
-  { question: '¿Puedo subir música?', answer: 'Sí, puedes enlazar una pista o subir audio para que la landing tenga banda sonora propia.' },
-  { question: '¿Puedo editar la experiencia después?', answer: 'Sí, desde el panel privado puedes guardar borradores, editar y volver a publicar cuando quieras.' },
-  { question: '¿La landing es privada?', answer: 'Sí, solo las personas con el enlace o el QR podrán ver la experiencia publicada.' },
-  { question: '¿Se puede programar para una fecha?', answer: 'En esta versión puedes añadir una fecha especial y preparar la sorpresa con antelación.' },
-];
+import { LogoMark } from '@/components/ui/logo-mark';
+import { HeroShowcase } from '@/components/marketing/hero-showcase';
+import { cn } from '@/lib/utils';
 
 export default function HomePage() {
   return (
     <main className="relative overflow-hidden">
-      <section className="hero-bg pb-24 pt-12 md:pb-32">
-        <div className="mx-auto flex max-w-7xl flex-col gap-12 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl space-y-8 py-6">
-            <span className="inline-flex rounded-full bg-rose-100 px-4 py-2 text-sm font-semibold text-rose-700">
-              Experiencias QR emocionales y románticas
-            </span>
-            <div className="space-y-6">
-              <h1 className="max-w-3xl text-4xl font-serif leading-tight text-[#372925] sm:text-5xl md:text-6xl">
+      <section className="grain relative bg-hero-mesh pb-24 pt-6">
+        <div className="section-shell">
+          <header className="flex flex-wrap items-center justify-between gap-4 py-4">
+            <LogoMark />
+            <nav className="hidden items-center gap-8 text-sm text-[#6e5855] md:flex">
+              <a href="#como-funciona">Cómo funciona</a>
+              <a href="#ocasiones">Ocasiones</a>
+              <a href="#plantillas">Plantillas</a>
+              <a href="#precios">Precios</a>
+              <Link href="/login">Acceder</Link>
+            </nav>
+          </header>
+
+          <div className="grid gap-14 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#7d5f5d] shadow-soft">
+                <Sparkles className="h-4 w-4" />
+                {siteConfig.claim}
+              </div>
+              <h1 className="mt-8 max-w-3xl text-balance text-6xl leading-[0.95] text-ink sm:text-7xl">
                 Hay cosas que merecen decirse bonito.
               </h1>
-              <p className="max-w-xl text-base leading-8 text-[#4f3d39] sm:text-lg">
-                Convierte tus recuerdos en una sorpresa inolvidable con una landing QR personalizada: fotos, música, mensajes y dedicatorias en una experiencia cálida y muy elegante.
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-[#5d4946]">
+                Crea una sorpresa única con fotos, música, mensajes y un diseño editorial que se abre al escanear un QR.
+                Una forma íntima, moderna y memorable de sorprender a quien quieres.
               </p>
-            </div>
-            <div className="flex flex-wrap gap-4">
-              <Link href="/register">
-                <Button>Crear mi experiencia</Button>
-              </Link>
-              <a href="#plantillas" className="inline-flex items-center justify-center rounded-full border border-rose-200 bg-white px-6 py-3 text-sm font-semibold text-rose-800 transition hover:bg-rose-50">
-                Ver ejemplos
-              </a>
-            </div>
-          </div>
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: 'easeOut' }}
-            className="relative mx-auto w-full max-w-md">
-            <div className="rounded-[3rem] border border-white/80 bg-white/90 p-6 shadow-soft backdrop-blur-xl">
-              <div className="mb-6 flex items-center justify-between rounded-3xl bg-rose-50 p-4 text-sm text-rose-900">
-                <span>diselobonito.site</span>
-                <span className="rounded-full bg-rose-100 px-3 py-1">VIP</span>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link href="/dashboard/experiences/new" className={cn(buttonVariants({ size: 'lg' }), 'gap-2')}>
+                  Crear mi experiencia
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a href="#plantillas" className={buttonVariants({ size: 'lg', variant: 'secondary' })}>
+                  Ver ejemplos
+                </a>
               </div>
-              <div className="space-y-5">
-                <div className="rounded-[2rem] bg-gradient-to-b from-rose-100 via-rose-50 to-white p-6 text-[#422a27] shadow-sm">
-                  <p className="font-serif text-2xl leading-tight">Para ti, mi mejor regalo.</p>
-                  <p className="mt-4 text-sm leading-6 text-[#5b423c]">Una galería romántica con tu canción favorita y una dedicatoria que emociona.</p>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-3xl bg-[#fff2ed] p-4 text-sm text-[#4f3d39]">Fotos emotivas</div>
-                  <div className="rounded-3xl bg-[#f7e7e3] p-4 text-sm text-[#4f3d39]">Mensajes sinceros</div>
-                </div>
+
+              <div className="mt-10 grid gap-4 sm:grid-cols-3">
+                {heroHighlights.map((item) => (
+                  <Card key={item} className="p-4">
+                    <p className="text-sm leading-6 text-[#5d4946]">{item}</p>
+                  </Card>
+                ))}
               </div>
             </div>
-          </motion.div>
+
+            <HeroShowcase />
+          </div>
         </div>
       </section>
 
-      <section className="py-20">
-        <div className="mx-auto max-w-6xl space-y-10 text-center">
-          <div className="space-y-3">
-            <p className="text-sm uppercase tracking-[0.25em] text-rose-500">Cómo funciona</p>
-            <h2 className="text-3xl font-semibold text-[#362a26] sm:text-4xl">Tres pasos para crear tu experiencia romántica</h2>
+      <section id="como-funciona" className="py-24">
+        <div className="section-shell">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm uppercase tracking-[0.25em] text-[#8d6c68]">Cómo funciona</p>
+            <h2 className="mt-4 text-5xl text-ink">Tres pasos para diseñar una sorpresa inolvidable</h2>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              { title: 'Elige una ocasión', description: 'Selecciona un estilo pensado para aniversario, cumpleaños, San Valentín y más.' },
-              { title: 'Personaliza tu experiencia', description: 'Añade fotos, mensajes, música y bloques emocionales con estilo premium.' },
-              { title: 'Descarga tu QR', description: 'Comparte tu código y sorprende con una landing íntima y muy cuidada.' },
-            ].map((item) => (
-              <Card key={item.title} className="space-y-4 bg-[#fff4f1]">
-                <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-rose-100 text-xl font-semibold text-rose-700">✓</div>
-                <div>
-                  <h3 className="text-xl font-semibold text-[#442f2a]">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-[#5b433d]">{item.description}</p>
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {howItWorks.map((item) => (
+              <Card key={item.step} className="p-8">
+                <div className="inline-flex rounded-full bg-blush-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-blush-800">
+                  Paso {item.step}
                 </div>
+                <h3 className="mt-6 text-3xl text-ink">{item.title}</h3>
+                <p className="mt-4 text-sm leading-7 text-[#65514e]">{item.description}</p>
               </Card>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="ocasiones" className="py-20 bg-rose-50/80">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-12 text-center">
-            <p className="text-sm uppercase tracking-[0.25em] text-rose-600">Ocasiones</p>
-            <h2 className="mt-3 text-3xl font-semibold text-[#3c2d29] sm:text-4xl">Encuentra el tono perfecto para tu sorpresa</h2>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {occasions.map((occasion) => (
-              <Card key={occasion.slug} className="space-y-4 border-rose-100 bg-white">
-                <div className="h-48 overflow-hidden rounded-[2rem] bg-gradient-to-br from-rose-200 via-rose-100 to-[#fdf5f2]" />
-                <div>
-                  <h3 className="text-xl font-semibold text-[#422e2a]">{occasion.name}</h3>
-                  <p className="mt-3 text-sm leading-6 text-[#5e423c]">{occasion.description}</p>
-                </div>
-                <div>
-                  <a href="#register" className="text-sm font-semibold text-rose-700 hover:text-rose-800">Crear ahora →</a>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20">
-        <div className="mx-auto max-w-6xl">
-          <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-            <div className="space-y-6">
-              <p className="text-sm uppercase tracking-[0.25em] text-rose-500">Qué puedes incluir</p>
-              <h2 className="text-3xl font-semibold text-[#362a26] sm:text-4xl">Todo lo que necesitas para diseñar una landing memorable</h2>
-              <p className="max-w-2xl text-sm leading-7 text-[#5d443c]">Diselobonito pone a tu alcance una construcción visual con bloques, tipografías elegantes, colores suaves y contenido emocional pensado para sorprender.</p>
+      <section id="ocasiones" className="bg-white/40 py-24">
+        <div className="section-shell">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-sm uppercase tracking-[0.25em] text-[#8d6c68]">Ocasiones</p>
+              <h2 className="mt-4 text-5xl text-ink">Una colección pensada para cada forma de querer</h2>
             </div>
-            <div className="grid gap-5">
-              {features.map((feature) => (
-                <Card key={feature.title} className="flex items-start gap-4 bg-[#fff5f1]">
-                  <div className="mt-1 h-10 w-10 rounded-3xl bg-rose-100 text-center font-semibold text-rose-700">•</div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-[#442f2a]">{feature.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-[#5b433d]">{feature.description}</p>
+            <p className="max-w-xl text-sm leading-7 text-[#65514e]">
+              Desde aniversarios hasta escapadas especiales: cada plantilla arranca con una dirección visual distinta para que no todo se sienta igual.
+            </p>
+          </div>
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+            {occasionCards.map((occasion) => (
+              <Card key={occasion.slug} className="overflow-hidden p-0">
+                <div
+                  className="h-72 bg-cover bg-center"
+                  style={{
+                    backgroundImage: `linear-gradient(180deg, rgba(32,22,21,0.08), rgba(32,22,21,0.25)), url(${occasion.imageUrl})`,
+                  }}
+                />
+                <div className="p-6">
+                  <h3 className="text-3xl text-ink">{occasion.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[#65514e]">{occasion.description}</p>
+                  <Link href="/dashboard/experiences/new" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blush-800">
+                    Crear experiencia
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24">
+        <div className="section-shell">
+          <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+            <Card className="overflow-hidden p-0">
+              <div className="grid gap-0 md:grid-cols-2">
+                <div className="bg-[#6f4a4d] p-8 text-white">
+                  <Music4 className="h-7 w-7" />
+                  <h3 className="mt-6 text-4xl">Todo lo que puedes incluir</h3>
+                  <p className="mt-4 text-sm leading-7 text-white/82">
+                    Una landing emocional con ritmo, estructura y acabados visuales que se sienten cuidados.
+                  </p>
+                </div>
+                <div className="bg-[#f9efea] p-8">
+                  <div className="flex items-center gap-3 text-sm uppercase tracking-[0.18em] text-[#8d6c68]">
+                    <Palette className="h-4 w-4" />
+                    Constructor
                   </div>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="plantillas" className="py-20 bg-rose-50/90">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-12 text-center">
-            <p className="text-sm uppercase tracking-[0.25em] text-rose-600">Plantillas destacadas</p>
-            <h2 className="mt-3 text-3xl font-semibold text-[#3c2d29] sm:text-4xl">Inspiración romántica con estilo propio</h2>
-          </div>
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {['Aniversario elegante', 'San Valentín intenso', 'Escapada inolvidable'].map((title) => (
-              <Card key={title} className="overflow-hidden bg-[#fff4f1]">
-                <div className="h-52 bg-[radial-gradient(circle_at_top,_rgba(176,132,132,0.18),_transparent_45%)]" />
-                <div className="space-y-4 p-6">
-                  <h3 className="text-xl font-semibold text-[#432f2a]">{title}</h3>
-                  <p className="text-sm leading-6 text-[#5b433d]">Un diseño pensado para emocionar con una narrativa visual suave y elegante.</p>
-                  <Button variant="secondary">Ver plantilla</Button>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-12 text-center">
-            <p className="text-sm uppercase tracking-[0.25em] text-rose-500">Opiniones</p>
-            <h2 className="text-3xl font-semibold text-[#362a26] sm:text-4xl">Historias reales que hablan de emoción</h2>
-          </div>
-          <div className="grid gap-6 lg:grid-cols-3">
-            {testimonials.map((item) => (
-              <Card key={item.name} className="bg-[#fff2ee]">
-                <p className="text-sm leading-7 text-[#5b433d]">“{item.quote}”</p>
-                <p className="mt-6 font-semibold text-[#422e2a]">{item.name}</p>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 bg-rose-50/80">
-        <div className="mx-auto max-w-6xl">
-          <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-            <div className="space-y-5">
-              <p className="text-sm uppercase tracking-[0.25em] text-rose-600">Precios</p>
-              <h2 className="text-3xl font-semibold text-[#3c2d29] sm:text-4xl">Planes claros para crear experiencias con estilo</h2>
-              <p className="max-w-2xl text-sm leading-7 text-[#5d443c]">Tres opciones pensadas para que formes tu sorpresa con el nivel de personalización que necesitas.</p>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-3">
-              {[
-                { title: 'Básico', price: '19€', features: ['1 landing', 'QR descargable', 'Temas básicos'] },
-                { title: 'Premium', price: '39€', features: ['Landing completa', 'Audio y galería', 'Diseños premium'] },
-                { title: 'Pro', price: '59€', features: ['Experiencias ilimitadas', 'Edición avanzada', 'Soporte prioritario'] },
-              ].map((tier) => (
-                <Card key={tier.title} className="space-y-5 bg-white">
-                  <div className="text-sm uppercase tracking-[0.25em] text-rose-500">{tier.title}</div>
-                  <div>
-                    <p className="text-4xl font-serif text-[#432f2a]">{tier.price}</p>
-                    <p className="mt-2 text-sm text-[#6c4f4a]">Pago único por experiencia</p>
-                  </div>
-                  <ul className="space-y-2 text-sm leading-6 text-[#5b433d]">
-                    {tier.features.map((feature) => (
-                      <li key={feature}>• {feature}</li>
+                  <div className="mt-5 grid gap-3">
+                    {featureList.slice(0, 4).map((feature) => (
+                      <div key={feature} className="rounded-[22px] bg-white p-4 text-sm text-[#5f4b48] shadow-sm">
+                        {feature}
+                      </div>
                     ))}
-                  </ul>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {featureList.slice(4).map((feature) => (
+                <Card key={feature} className="p-6">
+                  <CheckCircle2 className="h-5 w-5 text-blush-700" />
+                  <p className="mt-4 text-sm leading-7 text-[#5f4b48]">{feature}</p>
                 </Card>
               ))}
             </div>
@@ -226,33 +164,132 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-20">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-12 text-center">
-            <p className="text-sm uppercase tracking-[0.25em] text-rose-500">FAQ</p>
-            <h2 className="text-3xl font-semibold text-[#362a26] sm:text-4xl">Preguntas frecuentes</h2>
+      <section id="plantillas" className="bg-white/40 py-24">
+        <div className="section-shell">
+          <div className="max-w-2xl">
+            <p className="text-sm uppercase tracking-[0.25em] text-[#8d6c68]">Plantillas destacadas</p>
+            <h2 className="mt-4 text-5xl text-ink">Layouts románticos con personalidad propia</h2>
           </div>
-          <div className="grid gap-5 md:grid-cols-2">
-            {faqs.map((item) => (
-              <Card key={item.question} className="bg-[#fff4f2]">
-                <h3 className="text-lg font-semibold text-[#422f2a]">{item.question}</h3>
-                <p className="mt-3 text-sm leading-7 text-[#5e433c]">{item.answer}</p>
+          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+            {themeTemplates.map((template) => (
+              <Card key={template.id} className="overflow-hidden p-0">
+                <div
+                  className="h-80 bg-cover bg-center"
+                  style={{
+                    backgroundImage: `linear-gradient(180deg, rgba(26,19,18,0.02), rgba(26,19,18,0.28)), url(${template.previewImageUrl})`,
+                  }}
+                />
+                <div className="p-6">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#8d6c68]">{template.occasion}</p>
+                  <h3 className="mt-3 text-3xl text-ink">{template.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[#65514e]">{template.description}</p>
+                  <div className="mt-5 flex items-center justify-between">
+                    <div className="flex gap-2">
+                      {template.theme.palette.map((color) => (
+                        <span key={color} className="h-5 w-5 rounded-full border border-white shadow-sm" style={{ backgroundColor: color }} />
+                      ))}
+                    </div>
+                    <Link href={`/e/${template.sampleSlug}`} className="text-sm font-semibold text-blush-800">
+                      Ver preview
+                    </Link>
+                  </div>
+                </div>
               </Card>
             ))}
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-white/80 bg-[#fff6f3] py-12">
-        <div className="mx-auto flex max-w-6xl flex-col gap-10 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-xl font-serif text-[#3f2d29]">diselobonito</p>
-            <p className="mt-3 max-w-md text-sm leading-7 text-[#5f463f]">Experiencias QR para crear momentos íntimos, modernos y muy elegantes.</p>
+      <section className="py-24">
+        <div className="section-shell">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm uppercase tracking-[0.25em] text-[#8d6c68]">Opiniones</p>
+            <h2 className="mt-4 text-5xl text-ink">Historias reales que pedían una forma más bonita de contarse</h2>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-            <a href="#ocasiones" className="text-sm text-[#6e4f49] hover:text-rose-700">Ocasiones</a>
-            <a href="#plantillas" className="text-sm text-[#6e4f49] hover:text-rose-700">Plantillas</a>
-            <Link href="/login" className="text-sm text-[#6e4f49] hover:text-rose-700">Panel</Link>
+          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+            {testimonials.map((item) => (
+              <Card key={item.name} className="p-8">
+                <p className="text-lg leading-8 text-[#4d3a38]">“{item.quote}”</p>
+                <div className="mt-8">
+                  <p className="font-semibold text-ink">{item.name}</p>
+                  <p className="text-sm text-[#7f6662]">{item.role}</p>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="precios" className="bg-white/40 py-24">
+        <div className="section-shell">
+          <div className="max-w-2xl">
+            <p className="text-sm uppercase tracking-[0.25em] text-[#8d6c68]">Precios</p>
+            <h2 className="mt-4 text-5xl text-ink">Planes preparados para crecer contigo</h2>
+          </div>
+          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+            {pricingPlans.map((plan) => (
+              <Card
+                key={plan.name}
+                className={`p-8 ${plan.highlighted ? 'border-blush-200 bg-[#fff8f5]' : ''}`}
+              >
+                <p className="text-xs uppercase tracking-[0.18em] text-[#8d6c68]">{plan.name}</p>
+                <p className="mt-5 font-serif text-6xl text-ink">{plan.price}</p>
+                <p className="mt-4 text-sm leading-7 text-[#65514e]">{plan.description}</p>
+                <ul className="mt-6 space-y-3 text-sm leading-7 text-[#5f4b48]">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-center gap-3">
+                      <CheckCircle2 className="h-4 w-4 text-blush-700" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/dashboard/experiences/new"
+                  className={cn(
+                    buttonVariants({ variant: plan.highlighted ? 'default' : 'secondary' }),
+                    'mt-8 flex w-full',
+                  )}
+                >
+                  Empezar
+                </Link>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24">
+        <div className="section-shell">
+          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+            <div>
+              <p className="text-sm uppercase tracking-[0.25em] text-[#8d6c68]">FAQ</p>
+              <h2 className="mt-4 text-5xl text-ink">Todo lo importante antes de lanzar tu sorpresa</h2>
+            </div>
+            <div className="grid gap-4">
+              {faqItems.map((item) => (
+                <Card key={item.question} className="p-6">
+                  <h3 className="text-2xl text-ink">{item.question}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[#65514e]">{item.answer}</p>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-white/70 bg-[#fffaf7] py-12">
+        <div className="section-shell flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+          <div>
+            <LogoMark />
+            <p className="mt-4 max-w-md text-sm leading-7 text-[#65514e]">
+              {siteConfig.name} crea experiencias QR emocionales, delicadas y visuales para convertir lo que sientes en algo inolvidable.
+            </p>
+          </div>
+          <div className="grid gap-3 text-sm text-[#6a5652] sm:grid-cols-2 md:grid-cols-4">
+            <Link href="/dashboard">Dashboard</Link>
+            <Link href="/login">Acceder</Link>
+            <Link href="/legal/privacy">Privacidad</Link>
+            <a href={`mailto:hola@${siteConfig.domain}`}>hola@{siteConfig.domain}</a>
           </div>
         </div>
       </footer>

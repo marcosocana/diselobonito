@@ -1,22 +1,87 @@
-export type ExperienceStatus = 'draft' | 'published' | 'archived';
+export const occasions = [
+  'aniversario',
+  'cumpleanos',
+  'cumplemes',
+  'san-valentin',
+  'porque-si',
+  'pedida',
+  'reconciliacion',
+  'escapada',
+] as const;
 
-export type Occasion =
-  | 'aniversario'
-  | 'cumpleaños'
-  | 'cumplemes'
-  | 'san-valentin'
-  | 'porque-si'
-  | 'pedida'
-  | 'escapada';
+export const experienceStatuses = ['draft', 'published', 'archived'] as const;
 
-export interface ExperienceTemplate {
+export type Occasion = (typeof occasions)[number];
+export type ExperienceStatus = (typeof experienceStatuses)[number];
+
+export interface ExperienceBlock {
   id: string;
+  type:
+    | 'dedicatoria'
+    | 'carta'
+    | 'galeria'
+    | 'timeline'
+    | 'motivos'
+    | 'reveal'
+    | 'countdown'
+    | 'mapa'
+    | 'mensaje';
+  title: string;
+  content: string;
+  mediaUrl?: string;
+}
+
+export interface ExperienceGalleryItem {
+  id: string;
+  imageUrl: string;
+  caption: string;
+}
+
+export interface ExperienceTheme {
   name: string;
-  occasion: Occasion;
+  palette: [string, string, string];
+  typography: 'editorial' | 'minimal' | 'intimate';
+  gradient: string;
+}
+
+export interface ExperienceRecord {
+  id: string;
+  title: string;
   subtitle: string;
-  description: string;
+  slug: string;
+  occasion: Occasion;
+  status: ExperienceStatus;
+  coverImageUrl: string;
+  musicUrl: string;
+  specialDate?: string;
   primaryColor: string;
   secondaryColor: string;
-  previewText: string;
-  blocks: Array<{ title: string; content: string; type: string }>;
+  accentColor: string;
+  intro: string;
+  closingMessage: string;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt?: string;
+  visits: number;
+  theme: ExperienceTheme;
+  gallery: ExperienceGalleryItem[];
+  blocks: ExperienceBlock[];
+}
+
+export interface ThemeTemplate {
+  id: string;
+  title: string;
+  occasion: Occasion;
+  description: string;
+  previewImageUrl: string;
+  theme: ExperienceTheme;
+  sampleSlug: string;
+}
+
+export interface PricingPlan {
+  name: string;
+  price: string;
+  description: string;
+  features: string[];
+  highlighted?: boolean;
 }

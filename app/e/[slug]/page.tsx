@@ -1,66 +1,144 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { experienceTemplates } from '@/data/templates';
+import { MapPin, QrCode, Sparkles } from 'lucide-react';
+import { demoExperiences } from '@/data/site-content';
+import { formatDate } from '@/lib/utils';
+import { buttonVariants } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { LogoMark } from '@/components/ui/logo-mark';
+import { MusicPlayer } from '@/components/experience/music-player';
 
-interface ExperiencePageProps {
-  params: {
-    slug: string;
-  };
-}
+export default async function ExperiencePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const experience = demoExperiences.find((item) => item.slug === slug);
 
-export default function ExperiencePage({ params }: ExperiencePageProps) {
-  const experience = experienceTemplates.find((item) => item.id === params.slug);
   if (!experience) {
     notFound();
   }
 
   return (
-    <main className="py-16">
-      <section className="mx-auto max-w-5xl space-y-10">
-        <div className="rounded-[2.5rem] border border-rose-100 bg-white/90 p-10 shadow-soft">
-          <div className="space-y-6">
-            <p className="text-sm uppercase tracking-[0.3em] text-rose-500">Landing pública</p>
-            <h1 className="text-4xl font-serif leading-tight text-[#362a26] sm:text-5xl">{experience.name}</h1>
-            <p className="max-w-3xl text-lg leading-8 text-[#5d443c]">{experience.subtitle}</p>
-            <div className="flex flex-wrap gap-4">
-              <Button>Activar música</Button>
-              <Link href="/dashboard" className="inline-flex items-center justify-center rounded-full border border-rose-200 bg-white px-6 py-3 text-sm font-semibold text-rose-800 hover:bg-rose-50">Volver al panel</Link>
-            </div>
+    <main className="min-h-screen overflow-hidden" style={{ background: experience.theme.gradient }}>
+      <section className="section-shell py-6">
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <LogoMark />
+          <div className="flex flex-wrap gap-3">
+            <Link href="/dashboard" className={buttonVariants({ variant: 'secondary' })}>
+              Panel
+            </Link>
+            <Link href="/" className={buttonVariants({ variant: 'ghost' })}>
+              Inicio
+            </Link>
           </div>
-        </div>
+        </header>
+      </section>
 
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_0.7fr]">
-          <section className="space-y-8 rounded-[2rem] border border-rose-100 bg-[#fff6f3] p-8 shadow-soft">
-            <div className="rounded-[2rem] bg-gradient-to-br from-rose-100 via-cream-100 to-white p-8 text-[#422a27] shadow-sm">
-              <p className="text-sm uppercase tracking-[0.2em] text-rose-600">Dedicatoria</p>
-              <p className="mt-4 text-lg leading-8">Te regalo esta experiencia porque cada momento contigo me parece único, único y muy bonito.</p>
+      <section className="section-shell pb-12 pt-8">
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+          <div className="space-y-6">
+            <div className="inline-flex rounded-full border border-white/60 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#7b5d59]">
+              {experience.occasion}
+            </div>
+            <h1 className="max-w-4xl text-6xl leading-[0.95] text-ink sm:text-7xl">{experience.title}</h1>
+            <p className="max-w-2xl text-lg leading-8 text-[#5d4946]">{experience.subtitle}</p>
+            <MusicPlayer src={experience.musicUrl} />
+          </div>
+
+          <Card className="overflow-hidden p-0">
+            <div
+              className="h-[420px] bg-cover bg-center"
+              style={{
+                backgroundImage: `linear-gradient(180deg, rgba(38,29,28,0.08), rgba(38,29,28,0.3)), url(${experience.coverImageUrl})`,
+              }}
+            />
+          </Card>
+        </div>
+      </section>
+
+      <section className="section-shell py-12">
+        <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+          <Card className="p-8">
+            <div
+              className="rounded-[30px] p-8 text-white"
+              style={{ backgroundColor: experience.primaryColor }}
+            >
+              <p className="text-sm uppercase tracking-[0.2em] text-white/72">Dedicatoria</p>
+              <p className="mt-5 text-lg leading-8">{experience.intro}</p>
             </div>
 
-            <div className="grid gap-6">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-[24px] bg-white p-5 shadow-sm">
+                <p className="text-xs uppercase tracking-[0.18em] text-[#8d6c68]">Publicada</p>
+                <p className="mt-3 text-sm text-[#5d4946]">
+                  {experience.publishedAt ? formatDate(experience.publishedAt) : 'En borrador'}
+                </p>
+              </div>
+              <div className="rounded-[24px] bg-white p-5 shadow-sm">
+                <p className="text-xs uppercase tracking-[0.18em] text-[#8d6c68]">Visitas</p>
+                <p className="mt-3 text-sm text-[#5d4946]">{experience.visits} aperturas acumuladas</p>
+              </div>
+            </div>
+          </Card>
+
+          <Card className="p-8">
+            <div className="flex items-center gap-2 text-sm uppercase tracking-[0.18em] text-[#8d6c68]">
+              <Sparkles className="h-4 w-4" />
+              Storytelling
+            </div>
+            <div className="mt-6 grid gap-4">
               {experience.blocks.map((block) => (
-                <article key={block.title} className="rounded-[2rem] border border-white bg-white p-6 shadow-sm">
-                  <h2 className="text-xl font-semibold text-[#432f2a]">{block.title}</h2>
-                  <p className="mt-3 text-sm leading-7 text-[#5b433d]">{block.content}</p>
+                <article key={block.id} className="rounded-[26px] bg-white p-6 shadow-sm">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#8d6c68]">{block.type}</p>
+                  <h2 className="mt-2 text-3xl text-ink">{block.title}</h2>
+                  <p className="mt-3 text-sm leading-7 text-[#5f4b48]">{block.content}</p>
                 </article>
               ))}
             </div>
-          </section>
+          </Card>
+        </div>
+      </section>
 
-          <aside className="space-y-6 rounded-[2rem] border border-rose-100 bg-white p-8 shadow-soft">
-            <div className="rounded-[2rem] bg-[#fdece8] p-6 text-[#432f2a]">
-              <p className="text-sm uppercase tracking-[0.2em] text-rose-600">Galería</p>
-              <p className="mt-4 text-sm leading-7 text-[#5b433d]">Una selección de recuerdos visuales para acompañar tu mensaje.</p>
+      <section className="section-shell py-12">
+        <div className="grid gap-6 md:grid-cols-3">
+          {experience.gallery.map((item) => (
+            <Card key={item.id} className="overflow-hidden p-0">
+              <div
+                className="h-80 bg-cover bg-center"
+                style={{ backgroundImage: `url(${item.imageUrl})` }}
+              />
+              <div className="p-5">
+                <p className="text-sm leading-7 text-[#5f4b48]">{item.caption}</p>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section className="section-shell py-12">
+        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+          <Card className="p-8">
+            <div className="flex items-center gap-2 text-sm uppercase tracking-[0.18em] text-[#8d6c68]">
+              <MapPin className="h-4 w-4" />
+              Un detalle final
             </div>
-            <div className="space-y-4">
-              <div className="h-28 rounded-[1.75rem] bg-gradient-to-br from-rose-100 via-cream-100 to-white" />
-              <div className="h-28 rounded-[1.75rem] bg-gradient-to-br from-rose-200 via-rose-100 to-white" />
+            <p className="mt-4 text-lg leading-8 text-[#4d3a38]">
+              {experience.specialDate
+                ? `Todo estaba preparado para ${formatDate(experience.specialDate)}.`
+                : 'Una experiencia pensada para ser descubierta con calma, emoción y una sonrisa.'}
+            </p>
+          </Card>
+
+          <Card className="p-8">
+            <div className="flex items-center gap-2 text-sm uppercase tracking-[0.18em] text-[#8d6c68]">
+              <QrCode className="h-4 w-4" />
+              Cierre memorable
             </div>
-            <div className="rounded-[1.75rem] bg-[#fff2ee] p-4">
-              <p className="text-sm uppercase tracking-[0.2em] text-rose-600">Un broche final</p>
-              <p className="mt-3 text-sm leading-7 text-[#5b433d]">Un cierre memorable para que quien lo recibe sienta que cada palabra está dedicada.</p>
-            </div>
-          </aside>
+            <h2 className="mt-4 text-4xl text-ink">Lo importante nunca fue el formato, sino lo que te hace sentir.</h2>
+            <p className="mt-4 text-base leading-8 text-[#5f4b48]">{experience.closingMessage}</p>
+          </Card>
         </div>
       </section>
     </main>

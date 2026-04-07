@@ -1,70 +1,127 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { supabase } from '@/lib/supabaseClient';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { isSupabaseConfigured, getSupabaseBrowserClient } from '@/lib/supabase';
 import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { LogoMark } from '@/components/ui/logo-mark';
 
 const registerSchema = z.object({
+  fullName: z.string().min(2, 'Escribe tu nombre completo'),
   email: z.string().email('Introduce un correo válido'),
-  fullName: z.string().min(2, 'Incluye tu nombre completo'),
-  password: z.string().min(6, 'Mínimo 6 caracteres'),
+  password: z.string().min(6, 'La contraseña debe tener al menos 6 caracteres'),
 });
 
 type RegisterValues = z.infer<typeof registerSchema>;
 
 export default function RegisterPage() {
   const router = useRouter();
-  const [error, setError] = useState<string | null>(null);
-  const { register, handleSubmit } = useForm<RegisterValues>();
+  const [serverMessage, setServerMessage] = useState<string | null>(null);
+  const form = useForm<RegisterValues>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: {
+      fullName: '',
+      email: '',
+      password: '',
+    },
+  });
 
   async function onSubmit(values: RegisterValues) {
-    setError(null);
-    const result = registerSchema.safeParse(values);
-    if (!result.success) {
-      setError(result.error.errors.map((item) => item.message).join(', '));
+    setServerMessage(null);
+
+    if (!isSupabaseConfigured) {
+      setServerMessage('La autenticación real se activará cuando configures Supabase. Te llevo al dashboard demo.');
+      router.push('/dashboard');
       return;
     }
 
-    const { data, error: signUpError } = await supabase.auth.signUp({
+    const supabase = getSupabaseBrowserClient();
+    const { error } = await supabase!.auth.signUp({
       email: values.email,
       password: values.password,
       options: {
-        data: { full_name: values.fullName },
+        data: {
+          full_name: values.fullName,
+        },
       },
     });
 
-    if (signUpError) {
-      setError(signUpError.message);
+    if (error) {
+      setServerMessage(error.message);
       return;
     }
 
-    if (data.user) {
-      router.push('/dashboard');
-    }
+    setServerMessage('Cuenta creada. Revisa tu correo si tienes confirmación activada.');
+    router.push('/dashboard');
   }
 
   return (
-    <main className="py-20">
-      <div className="mx-auto max-w-2xl rounded-[2rem] border border-rose-100 bg-white/90 p-10 shadow-soft">
-        <div className="mb-8 space-y-3">
-          <p className="text-sm uppercase tracking-[0.25em] text-rose-500">Crear cuenta</p>
-          <h1 className="text-3xl font-semibold text-[#362a26]">Empieza a diseñar tu primera experiencia</h1>
-          <p className="text-sm leading-7 text-[#5d443c]">Regístrate para acceder al panel privado y crear landings QR románticas para cualquier ocasión.</p>
-        </div>
-        <form className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
-          <Input label="Nombre completo" type="text" {...register('fullName')} />
-          <Input label="Correo electrónico" type="email" {...register('email')} />
-          <Input label="Contraseña" type="password" {...register('password')} />
-          {error && <p className="text-sm text-rose-700">{error}</p>}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <Button type="submit">Crear cuenta</Button>
-            <a href="/login" className="text-sm font-semibold text-rose-700 hover:text-rose-800">Ya tengo cuenta</a>
+    <main className="min-h-screen px-5 py-8 sm:px-6">
+      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl items-center">
+        <div className="grid w-full gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+          <Card className="mx-auto w-full max-w-2xl p-8 sm:p-10">
+            <LogoMark />
+            <div className="mt-8">
+              <p className="text-sm uppercase tracking-[0.2em] text-[#8d6c68]">Crear cuenta</p>
+              <h1 className="mt-3 text-5xl text-ink">Empieza a diseñar tu primera experiencia</h1>
+              <p className="mt-4 text-sm leading-7 text-[#65514e]">
+                Regístrate para entrar al panel, guardar borradores y publicar landings QR cuidadas al detalle.
+              </p>
+            </div>
+
+            <form className="mt-8 space-y-5" onSubmit={form.handleSubmit(onSubmit)}>
+              <Input
+                label="Nombre completo"
+                error={form.formState.errors.fullName?.message}
+                {...form.register('fullName')}
+              />
+              <Input
+                label="Correo electrónico"
+                type="email"
+                error={form.formState.errors.email?.message}
+                {...form.register('email')}
+              />
+              <Input
+                label="Contraseña"
+                type="password"
+                error={form.formState.errors.password?.message}
+                {...form.register('password')}
+              />
+              {serverMessage ? <p className="text-sm text-blush-700">{serverMessage}</p> : null}
+              <Button type="submit" className="w-full">
+                Crear cuenta
+              </Button>
+            </form>
+
+            <p className="mt-6 text-sm text-[#6f5a57]">
+              ¿Ya tienes cuenta?{' '}
+              <Link href="/login" className="font-semibold text-blush-800">
+                Iniciar sesión
+              </Link>
+            </p>
+          </Card>
+
+          <div className="hidden rounded-[38px] bg-[#f6ebe5] p-10 shadow-panel lg:block">
+            <p className="text-sm uppercase tracking-[0.2em] text-[#8d6c68]">Lo que podrás hacer</p>
+            <div className="mt-10 space-y-8">
+              {[
+                'Crear experiencias por ocasión con diseño premium',
+                'Editar fotos, música, dedicatorias y bloques emocionales',
+                'Publicar, compartir enlace y descargar QR al instante',
+              ].map((item) => (
+                <div key={item} className="rounded-[26px] bg-white p-6 shadow-sm">
+                  <p className="text-2xl text-ink">{item}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </form>
+        </div>
       </div>
     </main>
   );
